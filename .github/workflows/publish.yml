@@ -30,4 +30,5 @@ jobs:
       - name: Prepare README for npm
         run: sed -i '/#gh-dark-mode-only">/d; s/#gh-light-mode-only">/">/' README.md
       - name: Publish to NPM
+        # Scoped package: publishConfig in package.json sets access=public and provenance (needs id-token: write)
         run: npm publish

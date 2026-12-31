@@ -14,6 +14,7 @@ const findChrome = (): string | undefined => {
   if (!existsSync(cacheDir)) return undefined
   const candidates = readdirSync(cacheDir).sort().reverse().flatMap((version) => [
     join(cacheDir, version, 'chrome-linux64', 'chrome'),
+    join(cacheDir, version, 'chrome-linux-arm64', 'chrome'),
     join(cacheDir, version, 'chrome-mac-arm64', 'Google Chrome for Testing.app', 'Contents', 'MacOS', 'Google Chrome for Testing'),
     join(cacheDir, version, 'chrome-mac-x64', 'Google Chrome for Testing.app', 'Contents', 'MacOS', 'Google Chrome for Testing'),
     join(cacheDir, version, 'chrome-win64', 'chrome.exe')
